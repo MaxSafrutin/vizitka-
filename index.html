@@ -18,16 +18,17 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
+  <script src="assets/panels.js" defer></script>
 </head>
 <body>
 <div class="wrap--contactsPage">
-  <header class="siteHeader"><span class="wordmark">MAXIM <i>/</i> SAFRUTIN</span><span class="status"><b></b>Личная визитка</span></header>
+  <header class="siteHeader"><a class="wordmark" href="./index.html">Визитка</a><span class="status"><b aria-hidden="true"></b>На связи</span></header>
   <main class="card--contactsPage"><div class="card__body contactSheet">
     <section class="contactHero" aria-labelledby="contactName">
       <img class="contactAvatar" src="assets/portrait.png" width="192" height="192" alt="Портрет Максима Сафрутина">
-      <div class="contactHero__content"><p class="eyebrow">Автомобили · Самара</p><h1 class="contactName" id="contactName">Максим Сафрутин</h1><p class="contactRole">Менеджер по продажам HAVAL</p></div>
+      <div class="contactHero__content"><h1 class="contactName" id="contactName">Максим Сафрутин</h1><p class="contactRole">Менеджер по продажам HAVAL</p></div>
     </section>
-    <p class="intro">Помогу с выбором автомобиля HAVAL и отвечу на вопросы. Удобнее всего — позвонить или написать.</p>
+    <p class="intro">Помогу с выбором и отвечу на вопросы. Пишите или сразу звоните</p>
     <div class="contactTopActions">
       <a class="modalAction modalAction--accent" href="contact.vcf" download="Maxim-Safrutin.vcf"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2.5 21c0-4 2.8-7 6.5-7s6.5 3 6.5 7M19 8v8M15 12h8"/></svg>Сохранить контакт</a>
       <button class="modalAction" id="shareBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg>Поделиться</button>
@@ -40,21 +41,28 @@
         <a href="https://max.ru/u/f9LHodD0cOKKZU5YzAy-jy-s9GFJHXWaHHYEv7Bq4vrV8HM_H0nirqXVKRE" target="_blank" rel="noopener noreferrer" aria-label="MAX"><img src="assets/icons/logo_max.svg" alt=""></a>
       </div>
     </section>
-    <details class="contactAccordion"><summary><span><svg viewBox="0 0 24 24"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c.6-4 3.3-6 8-6s7.4 2 8 6"/></svg>Обо мне и мои проекты</span><b>⌄</b></summary>
-      <div class="contactAccordion__body"><p>Продажи автомобилей, профессиональные коммуникации, цифровые инструменты и проведение мероприятий.</p>
+    <a class="modalAction" href="schedule.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg>График работы</a>
+    <button class="modalAction" type="button" aria-haspopup="dialog" aria-controls="routePanel" data-panel="routePanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Как добраться</button>
+    <button class="modalAction" type="button" aria-haspopup="dialog" aria-controls="aboutPanel" data-panel="aboutPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c.6-4 3.3-6 8-6s7.4 2 8 6"/></svg>Обо мне и мои проекты</button>
+  </div></main>
+  <footer class="signature"><img src="assets/brand/MS_WHITE_TRANSPARENT.png" width="64" height="64" alt=""><strong>MAXIM SAFRUTIN</strong></footer>
+</div>
+<dialog id="aboutPanel" class="infoPanel" aria-labelledby="aboutTitle">
+  <div class="dialogHead"><h2 id="aboutTitle">Обо мне и мои проекты</h2><button class="close" type="button" data-panel-close aria-label="Закрыть" autofocus>×</button></div>
+  <p>Продажи автомобилей, профессиональные коммуникации, цифровые инструменты и проведение мероприятий.</p>
+  <div class="modalActions">
         <a class="projectLink" href="https://maxsafrutin.github.io/resume-safrutin/" target="_blank" rel="noopener noreferrer"><span>Профессиональное резюме<small>Опыт, навыки и результаты</small></span><b>↗</b></a>
-        <div class="projectLink soon"><span>Сайт ведущего<small>Скоро здесь появится отдельный проект</small></span><em>Скоро</em></div>
+        <a class="projectLink" href="https://maxsafrutin.github.io/-eventor/" target="_blank" rel="noopener noreferrer"><span>Сайт ведущего<small>Мероприятия и портфолио</small></span><b aria-hidden="true">↗</b></a>
         <a class="projectLink" href="https://maxsafrutin.github.io/prazdnik/" target="_blank" rel="noopener noreferrer"><span>Калькулятор мероприятий<small>Ведущий, DJ, оборудование и артисты</small></span><b>↗</b></a>
         <a class="projectLink" href="mailto:max.safrutin@gmail.com"><span>Электронная почта<small>max.safrutin@gmail.com</small></span><b>↗</b></a>
         <a class="projectLink" href="https://vk.com/max_safrutin" target="_blank" rel="noopener noreferrer"><img class="projectIcon" src="assets/icons/vk-logo.svg" alt=""><span>ВКонтакте<small>Личная страница</small></span><b>↗</b></a>
-      </div>
-    </details>
-    <details class="contactAccordion"><summary><span><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Как добраться</span><b>⌄</b></summary>
-      <div class="contactAccordion__body"><p class="address"><strong>Автосалон · Самара</strong>Московское шоссе, 24-й километр, 42с1</p><div class="mapActions"><a href="https://yandex.ru/maps/?rtext=~53.320112%2C50.295854&rtt=auto" target="_blank" rel="noopener noreferrer">Яндекс Карты ↗</a><a href="https://2gis.ru/samara/geo/50.295854,53.320112" target="_blank" rel="noopener noreferrer">2ГИС ↗</a></div></div>
-    </details>
-  </div></main>
-  <footer><img src="assets/brand/MS_WHITE_TRANSPARENT.png" width="38" height="38" alt=""><div><strong>MAXIM SAFRUTIN</strong><span>Личная визитка · Не официальный сайт HAVAL</span></div></footer>
-</div>
+  </div>
+</dialog>
+<dialog id="routePanel" class="infoPanel" aria-labelledby="routeTitle">
+  <div class="dialogHead"><h2 id="routeTitle">Как добраться</h2><button class="close" type="button" data-panel-close aria-label="Закрыть" autofocus>×</button></div>
+  <p class="address"><strong>Официальный дилер HAVAL · ГК Автопрестиж · САМАРА</strong>Московское шоссе, 24-й километр, 42с1</p>
+  <div class="mapActions"><a href="https://yandex.ru/maps/?rtext=~53.320112%2C50.295854&rtt=auto" target="_blank" rel="noopener noreferrer">Яндекс Карты ↗</a><a href="https://2gis.ru/samara/geo/50.295854,53.320112" target="_blank" rel="noopener noreferrer">2ГИС ↗</a></div>
+</dialog>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="dialogHead"><div><span>Личная визитка</span><h2 id="shareTitle">Поделиться</h2></div><button id="closeShare" class="close" type="button" aria-label="Закрыть">×</button></div><p>Отправьте визитку в мессенджере или скопируйте готовый текст. Для SMS — короткая версия без ссылки.</p><div class="modalActions"><button class="modalAction modalAction--accent" id="nativeShare">Отправить в мессенджере</button><button class="modalAction" id="copyShare">Скопировать текст и ссылку</button><a class="modalAction" id="sendSms" href="#">Открыть SMS без ссылки</a><button class="modalAction" id="copySms">Скопировать SMS</button></div><details class="preview"><summary>Показать текст сообщения</summary><pre id="sharePreview"></pre></details></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 </body></html>

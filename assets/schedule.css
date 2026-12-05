@@ -1,0 +1,75 @@
+.calendarCard {
+  padding: clamp(8px, 3vw, 16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.calendarNav {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px auto;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.calendarNav .modalAction { padding-inline: 8px; }
+.calendarNav .modalAction:disabled { opacity: .45; cursor: default; transform: none; }
+.calendarNav h2 { margin: 0; text-align: center; font-size: 15px; }
+.calendarGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.weekday { text-align: center; color: var(--muted); font-size: 11px; }
+.calendarDay {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.calendarDay.isWork { background: #172b43; border-color: #426691; color: #d9ecff; }
+.calendarDay[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ice); }
+.calendarDay[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ice);
+}
+.calendarLegend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; }
+.calendarLegend span { display: inline-flex; gap: 5px; align-items: center; font-size: 11px; color: var(--secondary); }
+.calendarLegend i { width: 8px; height: 8px; border-radius: 2px; }
+.workKey { background: var(--accent); }
+.offKey { background: var(--strong); }
+.calendarLegend .todayKey { background: var(--ice); border-radius: 50%; }
+.scheduleNote { margin: 0; color: var(--muted); font-size: 12px; }
+#forecast { margin-bottom: 8px; color: var(--ice); }
+.dayDetails:not([hidden]) { display: grid; gap: 10px; }
+.dayDetails h2 { margin: 0 0 4px; font-size: 22px; }
+.teamList:not(:empty) { display: grid; grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); gap: 6px; }
+.shiftPerson { padding: 6px 8px; border-radius: 9px; background: var(--card); }
+.shiftPerson small { display: block; color: var(--muted); }
+.messagePanel:not([hidden]) { display: grid; gap: 8px; margin-top: 12px; }
+.messagePanel textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--strong);
+  border-radius: 12px;
+  background: var(--canvas);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+#contact .dialogHead { gap: 8px; }
+#contact .close { flex-shrink: 0; }
+#contact .modalAction--accent::after { animation: none; }
+@media (max-width: 380px) {
+  .calendarNav { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  #todayBtn { grid-column: 1 / -1; }
+  .calendarGrid { gap: 3px; }
+}
