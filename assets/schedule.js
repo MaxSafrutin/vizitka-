@@ -48,6 +48,10 @@ function isWorking(index, day) {
   const elapsedDays = (Date.UTC(year, month, day) - Date.UTC(baseYear, baseMonth, end)) / 86400000;
   const vacationDays = vacation ? Math.min(vacation.duration ?? 7, 28) : 0;
   if (elapsedDays <= vacationDays) return false;
+  if (role === 'Старший менеджер') {
+    const weekday = date(day).getDay();
+    return weekday !== 1 && weekday !== 2; // Выходные в понедельник и вторник.
+  }
   if (role) {
     return days.some(value => value >= end - 6 && value <= end &&
       new Date(baseYear, baseMonth, value, 12).getDay() === date(day).getDay());
