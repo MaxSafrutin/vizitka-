@@ -31,40 +31,33 @@ let year, month, selectedDay, today, confirmed;
 
 const date = day => new Date(year, month, day, 12);
 
-function findCycle(days, end) {
-  let bestPeriod = 5;
-  let bestScore = Infinity;
-  for (let period = 3; period <= 14; period++) {
-    let mismatches = 0;
-    for (let day = end - 14 + period; day <= end; day++) {
-      if (days.includes(day) !== days.includes(day - period)) mismatches++;
-    }
-    const score = mismatches / (15 - period) + period * .012;
-    if (score < bestScore) {
-      bestScore = score;
-      bestPeriod = period;
-    }
-  }
-  return bestPeriod;
-}
-
-// Для отпуска на стыке месяцев берём цикл до его начала.
-const cycles = people.map(([, , days, vacation]) => {
-  const end = vacation ? vacation.start - 1 : lastDay;
-  return { end, period: findCycle(days, end) };
+// Нулевая позиция цикла 3/3 — первый рабочий день.
+const firstDayOffsets = people.map(([, role, days, vacation]) => {
+  if (role || vacation) return 0;
+  // Продолжаем последнюю серию смен или выходных, не превышая трёх дней.
+  const working = days.includes(lastDay);
+  let length = 1;
+  while (length < 3 && days.includes(lastDay - length) === working) length++;
+  return (working ? 0 : 3) + length;
 });
 
 function isWorking(index, day) {
   const [, role, days, vacation] = people[index];
   if (confirmed) return days.includes(day);
-  const { end, period } = cycles[index];
+  const end = vacation ? vacation.start - 1 : lastDay;
   const elapsedDays = (Date.UTC(year, month, day) - Date.UTC(baseYear, baseMonth, end)) / 86400000;
-  if (vacation && elapsedDays <= Math.min(vacation.duration ?? 7, 28)) return false;
+  const vacationDays = vacation ? Math.min(vacation.duration ?? 7, 28) : 0;
+  if (elapsedDays <= vacationDays) return false;
+  if (role === 'Старший менеджер') {
+    const weekday = date(day).getDay();
+    return weekday !== 1 && weekday !== 2; // Выходные в понедельник и вторник.
+  }
   if (role) {
     return days.some(value => value >= end - 6 && value <= end &&
       new Date(baseYear, baseMonth, value, 12).getDay() === date(day).getDay());
   }
-  return days.includes(end + 1 - period + (elapsedDays - 1) % period);
+  // После отпуска начинаем с трёх смен. Смена месяца не сбрасывает цикл.
+  return (firstDayOffsets[index] + elapsedDays - vacationDays - 1) % 6 < 3;
 }
 
 function showToday() {
