@@ -5,16 +5,16 @@ const baseYear = 2026;
 const baseMonth = 11; // Декабрь, нумерация месяцев начинается с нуля.
 const shiftTime = '09:00–20:00';
 const people = [
-  ['Максим С.', '', [2,3,6,7,8,9,13,14,15,17,18,19,22,23,24,27,28,29]],
-  ['Иван Б.', 'РОП', [1,2,3,4,7,8,9,10,11,15,16,17,18,19,21,22,23,24,25,27,28,29,30]],
-  ['Михаил П.', 'Старший менеджер', [1,2,5,6,7,8,9,12,13,14,15,16,20,21,22,23,24,25,26,28,29,30,31]],
-  ['Игорь Б.', '', [1,4,5,6,9,10,11,14,15,16,19,20,21,24,25,26]],
-  ['Денис Б.', '', [2,3,4,7,8,9,12,13,14,17,18,19,22,23,24,27,28,29]],
-  ['Дмитрий В.', '', [8,11,12,13,16,17,18,21,22,23,26,27,28,30]],
-  ['Иван К.', '', [1,4,5,6,9,10,11,12,15,16,19,20,21,24,25,26,29,31]],
-  ['Вадим М.', '', [3,4,5,6,9,10,12,13,14,18,19,20,23,24,25,26,27,30]],
-  ['Артём П.', '', [1,2,4,5,10,11,12,13,15,16,17,20,21,22,25,26,27,31]],
-  ['Рузиль Т.', '', [3,4,6,7,8,9,10,13,14,15,18,23,24,25,27,28,29,30]],
+  ['Максим С.', '', [2,3,6,7,8,9,13,14,15,19,20,21,25,26,27,28,29,31]],
+  ['Иван Б.', 'РОП', [1,2,3,4,7,8,9,10,11,14,15,16,17,19,21,22,23,24,25,27,28,29,30]],
+  ['Михаил П.', 'Старший менеджер', [1,2,5,6,7,8,9,12,13,14,15,16,18,20,21,23,24,25,26,28,29,30,31]],
+  ['Игорь Б.', '', [1,4,5,6,9,10,11,15,16,17,18,21,22,23,24,26], { start: 28 }],
+  ['Денис Б.', '', [2,3,4,7,8,9,12,13,14,15,19,20,21,25,26,27,30,31]],
+  ['Дмитрий В.', '', [8,11,13,14,15,19,20,21,25,26,27,31]],
+  ['Иван К.', '', [1,4,5,6,9,10,11,12,16,17,18,19,22,23,24,28,29,30,31]],
+  ['Вадим М.', '', [3,4,5,6,9,10,12,14,16,18,20,22,23,24,27,28,29,30]],
+  ['Артём П.', '', [1,2,4,5,10,11,12,13,16,17,18,19,22,23,24,28,29,30]],
+  ['Рузиль Т.', '', [3,4,6,7,8,9,12,13,14,15,18,22,23,24,25,26,27,30]],
 ];
 
 const byId = id => document.getElementById(id);
@@ -31,12 +31,12 @@ let year, month, selectedDay, today, confirmed;
 
 const date = day => new Date(year, month, day, 12);
 
-function findCycle(days) {
+function findCycle(days, end) {
   let bestPeriod = 5;
   let bestScore = Infinity;
   for (let period = 3; period <= 14; period++) {
     let mismatches = 0;
-    for (let day = lastDay - 14 + period; day <= lastDay; day++) {
+    for (let day = end - 14 + period; day <= end; day++) {
       if (days.includes(day) !== days.includes(day - period)) mismatches++;
     }
     const score = mismatches / (15 - period) + period * .012;
@@ -48,18 +48,23 @@ function findCycle(days) {
   return bestPeriod;
 }
 
-const cycles = people.map(([, , days]) => findCycle(days));
+// Для отпуска на стыке месяцев берём цикл до его начала.
+const cycles = people.map(([, , days, vacation]) => {
+  const end = vacation ? vacation.start - 1 : lastDay;
+  return { end, period: findCycle(days, end) };
+});
 
 function isWorking(index, day) {
-  const [, role, days] = people[index];
+  const [, role, days, vacation] = people[index];
   if (confirmed) return days.includes(day);
+  const { end, period } = cycles[index];
+  const elapsedDays = (Date.UTC(year, month, day) - Date.UTC(baseYear, baseMonth, end)) / 86400000;
+  if (vacation && elapsedDays <= Math.min(vacation.duration ?? 7, 28)) return false;
   if (role) {
-    return days.some(value => value >= lastDay - 6 &&
+    return days.some(value => value >= end - 6 && value <= end &&
       new Date(baseYear, baseMonth, value, 12).getDay() === date(day).getDay());
   }
-  const elapsedDays = (Date.UTC(year, month, day) - Date.UTC(baseYear, baseMonth, lastDay)) / 86400000;
-  const period = cycles[index];
-  return days.includes(lastDay + 1 - period + (elapsedDays - 1) % period);
+  return days.includes(end + 1 - period + (elapsedDays - 1) % period);
 }
 
 function showToday() {
